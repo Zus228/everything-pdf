@@ -1,0 +1,3 @@
+Everything PDF, adapted from the HeyPuter PDF Editor under AGPL-3.0-only.
+Source code, build instructions, and third-party notices:
+https://github.com/Zus228/everything-pdf

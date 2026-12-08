@@ -1,6 +1,8 @@
 # Everything PDF — версия для Шураповерта
 
-Это адаптация локального PDF Editor из Everything PDF.app. Исходный настольный пакет не изменён. Полная документация исходного проекта: README.upstream.md. Лицензия приложения: AGPL-3.0-only (LICENSE); лицензии зависимостей — public/THIRD_PARTY_NOTICES.txt и файлы лицензий рядом со шрифтами.
+Это изменённая версия [PDF Editor проекта HeyPuter](https://github.com/HeyPuter/everything/tree/main/src/pdf), адаптированная для локальной работы и портала «Шураповёрт». Снимок адаптации: 16 ноября 2026 г. Подготовка репозитория и дополнение документации: 8 декабря 2026 г.
+
+Лицензия приложения и адаптации: [AGPL-3.0-only](LICENSE). Условия сторонних компонентов сохранены в [уведомлениях](public/THIRD_PARTY_NOTICES.txt) и рядом со шрифтами. [Документация исходного редактора](README.upstream.md) и [лицензии движков](docs/ENGINE_AND_LICENSES.md).
 
 ## Сборка
 
@@ -41,10 +43,10 @@ CSP должен разрешать script-src для точного asset-prefi
 PDF — до 100 МБ согласно исходному редактору; количество и сложность страниц влияют на память браузера. OCR рус/eng работает на устройстве и может быть медленным на телефоне. Параметры редактора не сохраняются между запусками в opaque-origin iframe; файлы сохраняются кнопкой Download.
 
 
-## Classic PDF worker and original desktop source
+## Classic PDF worker and desktop wrappers
 
 PDF.js uses a separate classic/IIFE worker and the supported PDFWorker({port}) API. The worker contains the official PDF.js 6.3.289 compatibility build, including language polyfills. It posts a startup handshake only after installing the PDF.js protocol. Startup and the maintained PDF.js fallback each have a 12-second timeout; failed workers are terminated. A ready worker is reused across document opens.
 
 After building, run `npm run test:worker` for the native worker-thread protocol, PDF parsing, reopen, failed-import and timeout checks. Run `npx vitest run tests/ocr.test.js tests/scan-edit.test.js` for OCR and scanned-text replacement checks.
 
-The exact original source snapshot corresponding to the unmodified macOS download can be reconstructed without duplicating common binary fonts. See original-source/README.md for the reverse patch, SHA256 manifest, original monorepo dev plugin and macOS wrapper sources.
+The included desktop directories hold the [macOS](desktop/macos/README-build.md) and [Windows](desktop/windows/README.md) wrapper/build sources for the adapted editor. This repository does not redistribute the older unmodified macOS app or claim to reproduce its binary.
