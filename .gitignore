@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+dist/
+build/
+.build/
+cache/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.dmg
+*.exe
+*.zip

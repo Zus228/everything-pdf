@@ -1,0 +1,103 @@
+dialog.scan-edit-dialog {
+  width: min(1240px, calc(100vw - 24px));
+}
+.scan-edit-toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.scan-edit-toolbar select {
+  width: auto;
+  min-width: 200px;
+}
+.scan-edit-dialog progress {
+  width: 100%;
+}
+.scan-edit-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+}
+.scan-edit-scroll {
+  max-height: 60vh;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.scan-edit-stage {
+  position: relative;
+  min-height: 80px;
+  touch-action: none;
+  cursor: crosshair;
+}
+.scan-edit-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.scan-edit-hits {
+  position: absolute;
+  inset: 0;
+}
+.scan-edit-hit {
+  position: absolute;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid #3685d655;
+  border-radius: 1px;
+  background: transparent;
+  cursor: text;
+}
+.scan-edit-hit span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.scan-edit-hit:hover,
+.scan-edit-hit:focus-visible {
+  outline: 2px solid #1672c9;
+  background: #1672c922;
+  z-index: 2;
+}
+.scan-edit-selection {
+  position: absolute;
+  pointer-events: none;
+  border: 2px solid #1672c9;
+  box-shadow: 0 0 0 1px white;
+  z-index: 3;
+}
+.scan-edit-controls {
+  min-width: 0;
+}
+.scan-edit-controls textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 90px;
+}
+.scan-edit-controls .field input[type='color'] {
+  width: 100%;
+  min-height: 32px;
+}
+.scan-edit-words {
+  width: 100%;
+  min-height: 110px;
+}
+.scan-edit-original {
+  max-height: 90px;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+@media (max-width: 760px) {
+  .scan-edit-layout {
+    grid-template-columns: 1fr;
+  }
+  .scan-edit-scroll {
+    max-height: 40vh;
+  }
+}

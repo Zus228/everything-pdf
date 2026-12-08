@@ -1,0 +1,1 @@
+Liberation Sans, Sans Narrow, Serif and Mono 1.07.4 are unmodified fonts from the source archive bundled at pdfjs/standard_fonts/liberation-source/liberation-fonts-ttf-1.07.4.tar.gz (GPLv2 with font exception; see LICENSE_LIBERATION). Carlito comes from the Everything spreadsheet app, https://github.com/googlefonts/carlito/tree/main/fonts/ttf (SIL OFL 1.1; see Carlito-OFL.txt).
